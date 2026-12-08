@@ -32,6 +32,8 @@ export interface LeadInput {
   opticsName: string;
   revenue: string;
   adsExperience: string;
+  timing: string;
+  priority: string;
 }
 
 export class LeadSubmitError extends Error {
@@ -56,9 +58,10 @@ const ENDPOINT =
  */
 const VALOR_POR_FATURAMENTO: Record<string, number> = {
   'ate-30k': 20,
-  '30-100k': 60,
-  '100-250k': 120,
-  'acima-250k': 200,
+  '30-60k': 45,
+  '60-100k': 80,
+  '100-150k': 125,
+  'acima-150k': 200,
 };
 
 /** Parâmetros de campanha da URL — saber de qual anúncio veio o lead vale
@@ -112,6 +115,8 @@ export async function submitLead(input: LeadInput): Promise<void> {
     content_category: 'lp-b2optic',
     faturamento: input.revenue,
     experiencia_ads: input.adsExperience,
+    prazo: input.timing,
+    prioridade: input.priority,
   };
 
   // Dispara antes do await: se a pessoa fechar a aba durante o envio, o

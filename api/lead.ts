@@ -38,9 +38,10 @@ import {
  */
 const VALOR_POR_FATURAMENTO: Record<string, number> = {
   'ate-30k': 20,
-  '30-100k': 60,
-  '100-250k': 120,
-  'acima-250k': 200,
+  '30-60k': 45,
+  '60-100k': 80,
+  '100-150k': 125,
+  'acima-150k': 200,
 };
 
 /**
@@ -54,16 +55,32 @@ const VALOR_POR_FATURAMENTO: Record<string, number> = {
  */
 const ROTULO_FATURAMENTO: Record<string, string> = {
   'ate-30k': 'Até R$ 30 mil',
-  '30-100k': 'R$ 30 a 100 mil',
-  '100-250k': 'R$ 100 a 250 mil',
-  'acima-250k': 'Acima de R$ 250 mil',
+  '30-60k': 'R$ 30 a 60 mil',
+  '60-100k': 'R$ 60 a 100 mil',
+  '100-150k': 'R$ 100 a 150 mil',
+  'acima-150k': 'Acima de R$ 150 mil',
 };
 
 const ROTULO_ADS: Record<string, string> = {
-  agencia: 'Já anuncio com agência',
-  'conta-propria': 'Já tentei por conta própria',
-  nunca: 'Nunca anunciei',
-  insatisfeito: 'Anuncio, mas estou insatisfeito',
+  'agencia-sem-resultado': 'Tenho agência parceira, mas estou sem resultados',
+  'conta-propria': 'Já tentei por conta própria, mas não deu resultado',
+  nunca: 'Nunca anunciei. Quero começar agora',
+  'agencia-com-resultado': 'Já tenho agência e tenho resultado, mas quero conhecer a B2Optic',
+};
+
+const ROTULO_PRAZO: Record<string, string> = {
+  imediato: 'Quero começar imediatamente',
+  '7-dias': 'Nos próximos 7 dias',
+  'este-mes': 'Ainda este mês',
+  pesquisando: 'Estou pesquisando possibilidades',
+};
+
+const ROTULO_PRIORIDADE: Record<string, string> = {
+  fluxo: 'Aumentar o fluxo de clientes na ótica',
+  agendamentos: 'Gerar mais agendamentos para exame de vista',
+  conversao: 'Melhorar a conversão dos leads em vendas',
+  organizar: 'Organizar o comercial e os processos da loja',
+  todos: 'Quero melhorar todos esses pontos',
 };
 
 interface LeadPayload {
@@ -72,6 +89,8 @@ interface LeadPayload {
   opticsName?: string;
   revenue?: string;
   adsExperience?: string;
+  timing?: string;
+  priority?: string;
   eventId?: string;
   visitorId?: string;
   fbp?: string;
@@ -140,6 +159,8 @@ export default {
           content_category: 'lp-b2optic',
           faturamento: body.revenue,
           experiencia_ads: body.adsExperience,
+          prazo: body.timing,
+          prioridade: body.priority,
         },
       },
     ]).catch((error: unknown) => ({
@@ -159,6 +180,8 @@ export default {
       company: opticsName,
       faturamento: ROTULO_FATURAMENTO[body.revenue || ''] || body.revenue,
       experienciaAds: ROTULO_ADS[body.adsExperience || ''] || body.adsExperience,
+      prazo: ROTULO_PRAZO[body.timing || ''] || body.timing,
+      prioridade: ROTULO_PRIORIDADE[body.priority || ''] || body.priority,
       pageUrl: body.pageUrl,
       attribution: body.attribution,
       meta: {

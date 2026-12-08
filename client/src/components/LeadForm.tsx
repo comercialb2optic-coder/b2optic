@@ -7,7 +7,15 @@ import { Check, Lock, AlertCircle, Loader2 } from 'lucide-react';
 import { EASE_OUT_QUINT } from '@/components/motion';
 import { submitLead } from '@/lib/submitLead';
 import { trackFormStart } from '@/lib/metaPixel';
-import { FORM, CTA, REVENUE_OPTIONS, ADS_OPTIONS } from '@/content';
+import {
+  FORM,
+  CTA,
+  REVENUE_OPTIONS,
+  ADS_OPTIONS,
+  TIMING_OPTIONS,
+  PRIORITY_OPTIONS,
+  TOTAL_FORM_STEPS,
+} from '@/content';
 
 /**
  * Card do formulário de diagnóstico, isolado do contexto onde aparece.
@@ -23,7 +31,11 @@ const REVENUE_VALUES = REVENUE_OPTIONS.map((o) => o.value) as [
   string,
   ...string[],
 ];
-const ADS_VALUES = ADS_OPTIONS.map((o) => o.value) as [string, ...string[]];
+const valores = (opts: ReadonlyArray<{ value: string }>) =>
+  opts.map((o) => o.value) as [string, ...string[]];
+const ADS_VALUES = valores(ADS_OPTIONS);
+const TIMING_VALUES = valores(TIMING_OPTIONS);
+const PRIORITY_VALUES = valores(PRIORITY_OPTIONS);
 
 const schema = z.object({
   name: z.string().trim().min(2, FORM.errors.name),
@@ -39,6 +51,8 @@ const schema = z.object({
   opticsName: z.string().trim().min(2, FORM.errors.opticsName),
   revenue: z.enum(REVENUE_VALUES, { message: FORM.errors.revenue }),
   adsExperience: z.enum(ADS_VALUES, { message: FORM.errors.ads }),
+  timing: z.enum(TIMING_VALUES, { message: FORM.errors.timing }),
+  priority: z.enum(PRIORITY_VALUES, { message: FORM.errors.priority }),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -49,11 +63,25 @@ const slideVariants = {
   exit: (dir: number) => ({ x: -dir * 40, opacity: 0 }),
 };
 
-const stepFields: Record<1 | 2 | 3, Array<keyof FormData>> = {
+type Step = 1 | 2 | 3 | 4 | 5;
+
+const stepFields: Record<Step, Array<keyof FormData>> = {
   1: ['name', 'whatsapp', 'opticsName'],
   2: ['revenue'],
   3: ['adsExperience'],
+  4: ['timing'],
+  5: ['priority'],
 };
+
+/** Etapas de múltipla escolha, na ordem em que aparecem. */
+const RADIO_STEPS = {
+  2: { name: 'revenue', options: REVENUE_OPTIONS },
+  3: { name: 'adsExperience', options: ADS_OPTIONS },
+  4: { name: 'timing', options: TIMING_OPTIONS },
+  5: { name: 'priority', options: PRIORITY_OPTIONS },
+} as const;
+
+type RadioName = (typeof RADIO_STEPS)[keyof typeof RADIO_STEPS]['name'];
 
 const labelClass = 'mb-1.5 block text-[13px] font-medium text-heading';
 
@@ -61,15 +89,18 @@ interface LeadFormProps {
   /** Cabeçalho dentro do card. Omitir quando a seção já tiver título próprio. */
   title?: string;
   subtitle?: string;
+  /** Reserva espaço à direita do título para o selo preso no canto do card. */
+  headerInset?: boolean;
   className?: string;
 }
 
 export default function LeadForm({
   title,
   subtitle,
+  headerInset = false,
   className = '',
 }: LeadFormProps) {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<Step>(1);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [submitted, setSubmitted] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -89,16 +120,16 @@ export default function LeadForm({
 
   const next = async () => {
     const valid = await trigger(stepFields[step]);
-    if (valid && step < 3) {
+    if (valid && step < TOTAL_FORM_STEPS) {
       setDirection(1);
-      setStep((s) => (s + 1) as 1 | 2 | 3);
+      setStep((s) => (s + 1) as Step);
     }
   };
 
   const back = () => {
     if (step > 1) {
       setDirection(-1);
-      setStep((s) => (s - 1) as 1 | 2 | 3);
+      setStep((s) => (s - 1) as Step);
     }
   };
 
@@ -122,7 +153,7 @@ export default function LeadForm({
       ) : (
         <>
           {title && (
-            <div className="mb-6">
+            <div className={`mb-6 ${headerInset ? 'pr-20 sm:pr-20' : ''}`}>
               <h3 className="text-[20px] sm:text-[22px]">{title}</h3>
               {subtitle && (
                 <p className="mt-1.5 text-[14px] text-muted-foreground">
@@ -148,19 +179,11 @@ export default function LeadForm({
                   className="transform-gpu will-change-transform"
                 >
                   {step === 1 && <Step1 register={register} errors={errors} />}
-                  {step === 2 && (
+                  {step !== 1 && (
                     <StepRadio
-                      title={FORM.steps[2].title}
-                      name="revenue"
-                      options={REVENUE_OPTIONS}
-                      control={control}
-                    />
-                  )}
-                  {step === 3 && (
-                    <StepRadio
-                      title={FORM.steps[3].title}
-                      name="adsExperience"
-                      options={ADS_OPTIONS}
+                      title={FORM.steps[step].title}
+                      name={RADIO_STEPS[step].name}
+                      options={RADIO_STEPS[step].options}
                       control={control}
                     />
                   )}
@@ -190,9 +213,13 @@ export default function LeadForm({
                 </button>
               )}
 
+              {/* key separa os dois botões: sem ela o React reaproveita o mesmo
+                  elemento, o type vira 'submit' no meio do clique de Continuar e a
+                  última etapa já abre com erro de validação. */}
               <button
-                type={step === 3 ? 'submit' : 'button'}
-                onClick={step === 3 ? undefined : next}
+                key={step === TOTAL_FORM_STEPS ? 'enviar' : 'continuar'}
+                type={step === TOTAL_FORM_STEPS ? 'submit' : 'button'}
+                onClick={step === TOTAL_FORM_STEPS ? undefined : next}
                 disabled={isSubmitting}
                 className="btn-primary flex-1"
               >
@@ -201,7 +228,7 @@ export default function LeadForm({
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     {FORM.sending}
                   </>
-                ) : step === 3 ? (
+                ) : step === TOTAL_FORM_STEPS ? (
                   CTA.form
                 ) : (
                   CTA.formNext
@@ -220,7 +247,7 @@ export default function LeadForm({
   );
 }
 
-function ProgressIndicator({ step }: { step: 1 | 2 | 3 }) {
+function ProgressIndicator({ step }: { step: Step }) {
   return (
     <div className="mb-7">
       <div className="mb-2.5 flex items-center justify-between text-[12px] font-medium text-muted-foreground">
@@ -231,7 +258,7 @@ function ProgressIndicator({ step }: { step: 1 | 2 | 3 }) {
         <motion.div
           className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-primary"
           initial={false}
-          animate={{ scaleX: step / 3 }}
+          animate={{ scaleX: step / TOTAL_FORM_STEPS }}
           transition={{ duration: 0.45, ease: EASE_OUT_QUINT }}
         />
       </div>
@@ -312,7 +339,7 @@ function Field({ id, label, error, ...rest }: FieldProps) {
   );
 }
 
-function StepRadio<TName extends 'revenue' | 'adsExperience'>({
+function StepRadio<TName extends RadioName>({
   title,
   name,
   options,
@@ -320,7 +347,7 @@ function StepRadio<TName extends 'revenue' | 'adsExperience'>({
 }: {
   title: string;
   name: TName;
-  options: ReadonlyArray<{ value: string; label: string; sub: string }>;
+  options: ReadonlyArray<{ value: string; label: string; sub?: string }>;
   control: ReturnType<typeof useForm<FormData>>['control'];
 }) {
   return (
@@ -354,9 +381,11 @@ function StepRadio<TName extends 'revenue' | 'adsExperience'>({
                   <span className="block text-[14px] font-semibold text-heading">
                     {opt.label}
                   </span>
-                  <span className="block text-[12.5px] text-muted-foreground">
-                    {opt.sub}
-                  </span>
+                  {opt.sub && (
+                    <span className="block text-[12.5px] text-muted-foreground">
+                      {opt.sub}
+                    </span>
+                  )}
                 </button>
               );
             })}

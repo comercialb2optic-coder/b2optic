@@ -66,7 +66,7 @@ export const HERO = {
   qualifierPre: 'Para óticas que faturam',
   qualifierBold: 'a partir de R$ 30 mil por mês',
   /** Enquadramento pelo ano — dá urgência sem inventar escassez falsa. */
-  headlineBefore: 'Faça de 2026 o ano',
+  headlineBefore: 'Faça de 2027 o ano',
   highlight: 'mais lucrativo',
   headlineAfter: 'da sua ótica',
   /** Já manda agendar e diz o que muda na operação dela — mesma mecânica da
@@ -98,6 +98,8 @@ export const CERTIFICATIONS = {
  */
 export const PARTNER = {
   label: 'Parceria oficial com',
+  /** Texto que gira no anel do selo do hero. */
+  sealText: 'Parceria oficial',
   name: 'ssÓtica',
   logo: '/parceiros/ssotica.png',
   logoOnDark: '/parceiros/ssotica-branca.png',
@@ -106,22 +108,30 @@ export const PARTNER = {
 // A faixa de logos de clientes não tem título: as marcas falam sozinhas e o
 // título repetia o que a seção de Cases já diz logo abaixo.
 
+/** Etapas do formulário: dados + faturamento + momento + prazo + prioridade. */
+export const TOTAL_FORM_STEPS = 5;
+
 export const FORM = {
   /** Usados quando o formulário aparece dentro do hero. */
   heroTitle: 'Solicite seu diagnóstico gratuito',
-  heroSubtitle: 'Leva 1 minuto. Um especialista liga em 10 minutos.',
+  heroSubtitle: 'Leva menos de 1 minuto pra preencher este formulário.',
   /** Usados na seção de formulário no fim da página. */
   eyebrow: 'Vamos acelerar?',
-  title: 'Dar o próximo passo leva 1 minuto',
+  title: 'Dar o próximo passo é rápido',
   subtitle:
-    'Responda três perguntas rápidas e um especialista liga em 10 minutos para montar seu diagnóstico.',
+    'Leva menos de 1 minuto pra preencher este formulário.',
   steps: {
     1: { label: 'Seus dados', title: 'Como a gente fala com você?' },
-    2: { label: 'Sua ótica', title: 'Qual é o faturamento mensal hoje?' },
-    3: { label: 'Seu momento', title: 'Você já anuncia?' },
+    2: { label: 'Sua ótica', title: 'Qual é o faturamento mensal da sua ótica?' },
+    3: { label: 'Seu momento', title: 'Em que momento você se encontra?' },
+    4: {
+      label: 'Seu prazo',
+      title: 'Quando você pretende começar a investir em uma solução para sua ótica?',
+    },
+    5: { label: 'Sua prioridade', title: 'Qual é a sua prioridade neste momento?' },
   },
   /** Contador de etapa — o total mora aqui, não no JSX do formulário. */
-  stepCounter: (step: number) => `Passo ${step} de 3`,
+  stepCounter: (step: number) => `Passo ${step} de ${TOTAL_FORM_STEPS}`,
   sending: 'Enviando…',
   fields: {
     name: { label: 'Nome', placeholder: 'Seu nome completo' },
@@ -137,39 +147,46 @@ export const FORM = {
     opticsName: 'Informe o nome da sua ótica',
     revenue: 'Escolha uma faixa de faturamento',
     ads: 'Escolha uma opção',
+    timing: 'Escolha uma opção',
+    priority: 'Escolha uma opção',
     network: 'Não conseguimos enviar agora. Tente de novo em instantes.',
   },
   success: {
     title: 'Pronto. Recebemos sua solicitação.',
-    body: 'Um especialista liga no seu WhatsApp em cerca de 10 minutos para montar o diagnóstico da sua ótica.',
+    body: 'Um especialista chama você no WhatsApp em breve para montar o diagnóstico da sua ótica.',
   },
   privacy: 'Seus dados ficam com a gente. Sem spam, sem repasse.',
 } as const;
 
+/** Opções sem `sub`: o texto de cada uma já se explica sozinho. */
 export const REVENUE_OPTIONS = [
-  { value: 'ate-30k', label: 'Até R$ 30 mil', sub: 'Começando' },
-  { value: '30-100k', label: 'R$ 30 a 100 mil', sub: 'Estabelecida' },
-  { value: '100-250k', label: 'R$ 100 a 250 mil', sub: 'Crescendo' },
-  { value: 'acima-250k', label: 'Acima de R$ 250 mil', sub: 'Operação madura' },
+  { value: 'ate-30k', label: 'Até R$ 30 mil' },
+  { value: '30-60k', label: 'R$ 30 a 60 mil' },
+  { value: '60-100k', label: 'R$ 60 a 100 mil' },
+  { value: '100-150k', label: 'R$ 100 a 150 mil' },
+  { value: 'acima-150k', label: 'Acima de R$ 150 mil' },
 ] as const;
 
 export const ADS_OPTIONS = [
-  {
-    value: 'agencia',
-    label: 'Já anuncio com agência',
-    sub: 'Tenho parceiro hoje',
-  },
-  {
-    value: 'conta-propria',
-    label: 'Já tentei por conta própria',
-    sub: 'Sem agência atual',
-  },
-  { value: 'nunca', label: 'Nunca anunciei', sub: 'Vou começar agora' },
-  {
-    value: 'insatisfeito',
-    label: 'Anuncio, mas estou insatisfeito',
-    sub: 'Quero trocar',
-  },
+  { value: 'agencia-sem-resultado', label: 'Tenho agência parceira, mas estou sem resultados' },
+  { value: 'conta-propria', label: 'Já tentei por conta própria, mas não deu resultado' },
+  { value: 'nunca', label: 'Nunca anunciei. Quero começar agora' },
+  { value: 'agencia-com-resultado', label: 'Já tenho agência e tenho resultado, mas quero conhecer a B2Optic' },
+] as const;
+
+export const TIMING_OPTIONS = [
+  { value: 'imediato', label: 'Quero começar imediatamente' },
+  { value: '7-dias', label: 'Nos próximos 7 dias' },
+  { value: 'este-mes', label: 'Ainda este mês' },
+  { value: 'pesquisando', label: 'Estou pesquisando possibilidades' },
+] as const;
+
+export const PRIORITY_OPTIONS = [
+  { value: 'fluxo', label: 'Aumentar o fluxo de clientes na ótica' },
+  { value: 'agendamentos', label: 'Gerar mais agendamentos para exame de vista' },
+  { value: 'conversao', label: 'Melhorar a conversão dos leads em vendas' },
+  { value: 'organizar', label: 'Organizar o comercial e os processos da loja' },
+  { value: 'todos', label: 'Quero melhorar todos esses pontos' },
 ] as const;
 
 export const CASES_SECTION = {
@@ -425,7 +442,7 @@ export const PANEL_SECTION = {
 /** Faixa de CTA no meio da página — os textos moravam soltos no Home.tsx. */
 export const CTA_BANNER = {
   title: 'A sua ótica pode ser a próxima',
-  subtitle: 'Preencha em 1 minuto e um especialista liga em 10 minutos.',
+  subtitle: 'Leva menos de 1 minuto pra preencher o formulário.',
 } as const;
 
 // ⚠️ LINKS PENDENTES — vieram como [PREENCHER] da versão anterior e nunca

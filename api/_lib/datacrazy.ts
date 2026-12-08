@@ -42,6 +42,8 @@ export interface CrmLeadInput {
   /** Rótulos legíveis para quem vai atender, não os `value` do formulário. */
   faturamento?: string;
   experienciaAds?: string;
+  prazo?: string;
+  prioridade?: string;
   pageUrl?: string;
   /** utm_source, utm_campaign, gclid… o que veio na URL do anúncio. */
   attribution?: Record<string, string>;
@@ -110,7 +112,9 @@ function montarAnotacao(input: CrmLeadInput): string {
   const linhas = ['Lead do formulário da landing page (lp-b2optic).'];
 
   if (input.faturamento) linhas.push(`Faturamento: ${input.faturamento}`);
-  if (input.experienciaAds) linhas.push(`Anúncios hoje: ${input.experienciaAds}`);
+  if (input.experienciaAds) linhas.push(`Momento: ${input.experienciaAds}`);
+  if (input.prazo) linhas.push(`Quando quer começar: ${input.prazo}`);
+  if (input.prioridade) linhas.push(`Prioridade: ${input.prioridade}`);
   if (input.pageUrl) linhas.push(`Página: ${input.pageUrl}`);
 
   const utms = Object.entries(input.attribution || {}).filter(
