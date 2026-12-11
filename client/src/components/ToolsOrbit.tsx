@@ -146,7 +146,7 @@ function Orbit({ reduced }: { reduced: boolean }) {
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         className="h-auto w-full overflow-visible"
         role="img"
-        aria-label={`B2Optic conectada a ${tools.map((t) => t.label).join(', ')}`}
+        aria-label={`B2optic conectada a ${tools.map((t) => t.label).join(', ')}`}
       >
         <defs>
           <radialGradient id="orbit-hub-glow" cx="50%" cy="50%" r="50%">
@@ -252,7 +252,7 @@ function Orbit({ reduced }: { reduced: boolean }) {
       >
         <img
           src="/b2optic-logo.png"
-          alt="B2Optic"
+          alt="B2optic"
           className="w-[74%] select-none"
           draggable={false}
         />

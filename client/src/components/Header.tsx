@@ -8,7 +8,7 @@ import { NAV } from '@/content';
 // tela de 320px com o padding do cabeçalho. Alternativas no public:
 // '/b2optic-monograma.png' (só o "B2", 3,6:1) e '/b2optic-logo.png'.
 const HEADER_LOGO_SRC = '/b2optic-logo-azul-prata.png';
-const HEADER_LOGO_ALT = 'B2Optic';
+const HEADER_LOGO_ALT = 'B2optic';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -46,7 +46,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
         <a
           href="/"
-          aria-label="B2Optic — voltar ao topo"
+          aria-label="B2optic — voltar ao topo"
           className="inline-flex shrink-0 items-center transition-opacity duration-300 hover:opacity-70"
         >
           <img

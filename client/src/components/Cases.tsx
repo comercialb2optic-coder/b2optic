@@ -215,7 +215,7 @@ function CaseCard({ videoId, oticaName }: CaseItem) {
       <article className="elevated relative aspect-[9/16] overflow-hidden rounded-[22px] bg-heading ring-1 ring-black/5">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
-          title={`Case B2Optic — ${oticaName}`}
+          title={`Case B2optic — ${oticaName}`}
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
           allowFullScreen
           className="absolute inset-0 h-full w-full"

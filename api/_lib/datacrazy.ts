@@ -104,6 +104,25 @@ function extrairId(payload: unknown): string | undefined {
   return undefined;
 }
 
+/** GET /api/v1/leads?searchType=phone — devolve o id do primeiro lead achado. */
+async function buscarLeadPorTelefone(
+  token: string,
+  phone: string,
+): Promise<string | undefined> {
+  const url = `${BASE_URL}/api/v1/leads?searchType=phone&take=1&search=${encodeURIComponent(phone)}`;
+  try {
+    const r = await fetch(url, { headers: authHeaders(token) });
+    if (!r.ok) return undefined;
+    const corpo = (await r.json()) as unknown;
+    const lista = Array.isArray(corpo)
+      ? corpo
+      : (corpo as { data?: unknown })?.data;
+    return Array.isArray(lista) ? extrairId(lista[0]) : extrairId(lista);
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Texto da anotação. As três primeiras linhas são para o vendedor abrir o
  * lead e já saber com quem está falando; o bloco do fim é para a máquina.
@@ -159,7 +178,7 @@ export async function criarLeadNoCrm(input: CrmLeadInput): Promise<CrmResult> {
     name: input.name,
     phone: `+${input.phone}`,
     company: input.company,
-    source: 'LP B2Optic',
+    source: 'LP B2optic',
   };
 
   if (input.pageUrl) {
@@ -181,34 +200,35 @@ export async function criarLeadNoCrm(input: CrmLeadInput): Promise<CrmResult> {
   }
 
   const texto = await resposta.text();
+  let leadId: string | undefined;
 
   if (!resposta.ok) {
     /**
-     * Telefone repetido é o caso mais comum de 409 aqui: a mesma pessoa
-     * preenchendo de novo. Ela já está no CRM, então não é erro para quem
-     * está na página — mostrar falha faria a pessoa desistir de um lead que
-     * a gente já tem.
+     * Telefone repetido: a mesma pessoa preenchendo de novo. O DataCrazy
+     * responde 400 com `lead-with-same-contact-exists` (não 409). Não é erro
+     * para quem está na página; o lead existente é buscado pelo telefone e
+     * recebe a anotação e um negócio novo no funil, para o time ver o pedido.
      */
-    if (resposta.status === 409) {
+    if (resposta.status === 409 || texto.includes('lead-with-same-contact-exists')) {
+      leadId = await buscarLeadPorTelefone(token, corpo.phone as string);
+      if (!leadId) {
+        avisos.push('lead ja existia no CRM e a busca pelo telefone falhou');
+        return { ok: true, status: resposta.status, detail: 'lead ja existia no CRM', avisos };
+      }
+      avisos.push('lead ja existia no CRM — anotação e negócio no lead existente');
+    } else {
       return {
-        ok: true,
-        status: 409,
-        detail: 'lead ja existia no CRM',
-        avisos,
+        ok: false,
+        status: resposta.status,
+        detail: texto.slice(0, 500),
       };
     }
-    return {
-      ok: false,
-      status: resposta.status,
-      detail: texto.slice(0, 500),
-    };
-  }
-
-  let leadId: string | undefined;
-  try {
-    leadId = extrairId(JSON.parse(texto));
-  } catch {
-    leadId = undefined;
+  } else {
+    try {
+      leadId = extrairId(JSON.parse(texto));
+    } catch {
+      leadId = undefined;
+    }
   }
 
   if (!leadId) {

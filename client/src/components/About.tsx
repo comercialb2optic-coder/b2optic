@@ -56,7 +56,7 @@ export default function About() {
         >
           <img
             src="/oticas/team.webp"
-            alt="Time da B2Optic"
+            alt="Time da B2optic"
             loading="lazy"
             decoding="async"
             className="elevated aspect-[4/3] w-full rounded-2xl object-cover"

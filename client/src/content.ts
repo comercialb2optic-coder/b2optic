@@ -13,14 +13,14 @@
  */
 export const METRICS = {
   oticas: {
-    value: 200,
+    value: 400,
     prefix: '+',
     word: 'ÓTICAS',
     label: 'óticas aceleradas',
     sub: 'já aceleram com a B2',
   },
   vendas: {
-    value: 13,
+    value: 15,
     prefix: '+R$ ',
     suffix: 'M',
     word: 'MILHÕES',
@@ -28,13 +28,13 @@ export const METRICS = {
     sub: 'em vendas geradas',
   },
   leads: {
-    value: 40000,
+    value: 12000,
     prefix: '+',
-    word: 'LEADS',
-    sub: 'gerados para clientes todos os meses',
+    word: 'VENDAS',
+    sub: 'para óticas parceiras',
   },
   anos: {
-    value: 4,
+    value: 5,
     prefix: '+',
     word: 'ANOS',
     sub: 'no mercado óptico',
@@ -97,9 +97,7 @@ export const CERTIFICATIONS = {
  * o dia em que a marca aparecer dentro de um bloco `.section-dark`.
  */
 export const PARTNER = {
-  label: 'Parceria oficial com',
-  /** Texto que gira no anel do selo do hero. */
-  sealText: 'Parceria oficial',
+  label: 'Parceria oficial',
   name: 'ssÓtica',
   logo: '/parceiros/ssotica.png',
   logoOnDark: '/parceiros/ssotica-branca.png',
@@ -171,7 +169,7 @@ export const ADS_OPTIONS = [
   { value: 'agencia-sem-resultado', label: 'Tenho agência parceira, mas estou sem resultados' },
   { value: 'conta-propria', label: 'Já tentei por conta própria, mas não deu resultado' },
   { value: 'nunca', label: 'Nunca anunciei. Quero começar agora' },
-  { value: 'agencia-com-resultado', label: 'Já tenho agência e tenho resultado, mas quero conhecer a B2Optic' },
+  { value: 'agencia-com-resultado', label: 'Já tenho agência e tenho resultado, mas quero conhecer a B2optic' },
 ] as const;
 
 export const TIMING_OPTIONS = [
@@ -193,7 +191,7 @@ export const CASES_SECTION = {
   eyebrow: 'Cases de sucesso',
   title: 'Quem já vive o resultado',
   subtitle:
-    'Donos de ótica contando, no formato deles, o que mudou depois do método B2Optic.',
+    'Donos de ótica contando, no formato deles, o que mudou depois do método B2optic.',
   /** Rótulo do botão de play — completado com o nome da ótica do card. */
   playLabel: 'Assistir ao depoimento da',
   /** Kicker que aparece acima do nome da ótica, no pé de cada card. */
@@ -235,17 +233,17 @@ export const DIAGNOSTIC_PREVIEW = {
 } as const;
 
 export const ABOUT = {
-  eyebrow: 'Quem é a B2Optic',
+  eyebrow: 'Quem é a B2optic',
   title: 'Um time preparado para acelerar a sua ótica',
   highlight: 'acelerar',
   paragraphs: [
     'Unimos estratégia, tecnologia e execução para transformar o marketing da sua ótica em venda real no balcão. Somos especialistas em captação qualificada, automação de agendamento e estruturação do processo comercial — tudo conectado.',
-    'Nosso time trabalha lado a lado com cada ótica parceira. Mais de 200 óticas aceleradas e +R$ 13 milhões em vendas geradas comprovam: a gente vive aquilo que entrega.',
+    'Nosso time trabalha lado a lado com cada ótica parceira. Mais de 400 óticas aceleradas e +R$ 15 milhões em vendas geradas comprovam: a gente vive aquilo que entrega.',
   ],
 } as const;
 
 export const METHODOLOGY = {
-  eyebrow: 'Metodologia B2Optic',
+  eyebrow: 'Metodologia B2optic',
   title: 'Um ciclo que não depende de sorte',
   subtitle:
     'Captação, agendamento, conversão e gestão conectados. Cada etapa alimenta a próxima.',
@@ -275,7 +273,7 @@ export const METHODOLOGY = {
 
 export const QUALIFICATION = {
   eyebrow: 'Ainda na dúvida?',
-  title: 'A B2Optic é pra sua ótica?',
+  title: 'A B2optic é pra sua ótica?',
   instruction: 'Marque o que condiz com a sua necessidade hoje:',
   options: [
     'Aumentar o retorno dos anúncios e parar de queimar verba',
@@ -287,7 +285,7 @@ export const QUALIFICATION = {
   /** Quantas opções marcadas fecham o argumento. */
   threshold: 3,
   closingHighlight: 'Marcou três ou mais?',
-  closingRest: 'Então a B2Optic resolve exatamente o que trava a sua ótica.',
+  closingRest: 'Então a B2optic resolve exatamente o que trava a sua ótica.',
   cta: 'Quero falar com a B2',
 } as const;
 
@@ -455,7 +453,7 @@ export const SOCIAL = [
 ] as const;
 
 export const FOOTER = {
-  copyright: `Copyright © ${new Date().getFullYear()} B2Optic`,
+  copyright: `Copyright © ${new Date().getFullYear()} B2optic`,
   terms: 'Termos de uso',
   privacy: 'Política de privacidade',
 } as const;

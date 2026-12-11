@@ -24,7 +24,7 @@ export default function Footer() {
         >
           <img
             src="/b2optic-logo.png"
-            alt="B2Optic"
+            alt="B2optic"
             width={140}
             height={30}
             className="h-6 w-auto opacity-90"

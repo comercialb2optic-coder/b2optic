@@ -89,15 +89,12 @@ interface LeadFormProps {
   /** Cabeçalho dentro do card. Omitir quando a seção já tiver título próprio. */
   title?: string;
   subtitle?: string;
-  /** Reserva espaço à direita do título para o selo preso no canto do card. */
-  headerInset?: boolean;
   className?: string;
 }
 
 export default function LeadForm({
   title,
   subtitle,
-  headerInset = false,
   className = '',
 }: LeadFormProps) {
   const [step, setStep] = useState<Step>(1);
@@ -153,7 +150,7 @@ export default function LeadForm({
       ) : (
         <>
           {title && (
-            <div className={`mb-6 ${headerInset ? 'pr-20 sm:pr-20' : ''}`}>
+            <div className="mb-6">
               <h3 className="text-[20px] sm:text-[22px]">{title}</h3>
               {subtitle && (
                 <p className="mt-1.5 text-[14px] text-muted-foreground">

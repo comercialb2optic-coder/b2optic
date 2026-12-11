@@ -65,7 +65,7 @@ const ROTULO_ADS: Record<string, string> = {
   'agencia-sem-resultado': 'Tenho agência parceira, mas estou sem resultados',
   'conta-propria': 'Já tentei por conta própria, mas não deu resultado',
   nunca: 'Nunca anunciei. Quero começar agora',
-  'agencia-com-resultado': 'Já tenho agência e tenho resultado, mas quero conhecer a B2Optic',
+  'agencia-com-resultado': 'Já tenho agência e tenho resultado, mas quero conhecer a B2optic',
 };
 
 const ROTULO_PRAZO: Record<string, string> = {

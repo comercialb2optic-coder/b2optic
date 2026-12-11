@@ -1,4 +1,4 @@
-import { CERTIFICATIONS } from '@/content';
+import { CERTIFICATIONS, PARTNER } from '@/content';
 
 /**
  * Selos de certificação. Os SVGs vêm da versão anterior da página — são as
@@ -97,6 +97,24 @@ export default function CertificationBadges({
           );
         })}
       </ul>
+
+      <p
+        className={`${compact ? 'mt-5 text-[12px]' : 'mt-6 text-[13px]'} text-muted-foreground`}
+      >
+        {PARTNER.label}
+      </p>
+      {/* Mesma altura de um selo do Google/Facebook (ícone + duas linhas). */}
+      <img
+        src={PARTNER.logo}
+        alt={`${PARTNER.name}, parceira oficial da B2optic`}
+        width={900}
+        height={344}
+        decoding="async"
+        draggable={false}
+        className={`mt-3 w-auto select-none ${compact ? 'h-[30px]' : 'h-9'} ${
+          align === 'left' ? '' : 'mx-auto'
+        }`}
+      />
     </div>
   );
 }

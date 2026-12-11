@@ -3,7 +3,6 @@ import { Check } from 'lucide-react';
 import { WordReveal, BlurFade, EASE_OUT_QUINT } from '@/components/motion';
 import SectionBackdrop from '@/components/SectionBackdrop';
 import CertificationBadges from '@/components/CertificationBadges';
-import PartnerSeal from '@/components/PartnerSeal';
 import LeadForm from '@/components/LeadForm';
 import { HERO, FORM } from '@/content';
 
@@ -90,10 +89,7 @@ export default function Hero() {
             <LeadForm
               title={FORM.heroTitle}
               subtitle={FORM.heroSubtitle}
-              headerInset
             />
-            {/* Selo da ssÓtica preso no canto do card, metade para fora. */}
-            <PartnerSeal className="absolute -top-14 -right-2 z-10 w-[112px] sm:-top-16 sm:-right-10 sm:w-[140px]" />
           </motion.div>
         </div>
 
