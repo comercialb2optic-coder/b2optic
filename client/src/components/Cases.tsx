@@ -67,6 +67,31 @@ function CasesCarousel() {
     };
   }, [atualizarSetas]);
 
+  // Passa sozinho, em ciclo: no último card volta ao primeiro. Para enquanto o
+  // mouse/foco/toque está na trilha, para de vez quando um vídeo abre (o iframe
+  // sairia da tela) e não roda para quem pediu "reduzir movimento".
+  const pausadoRef = useRef(false);
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      const el = trilhaRef.current;
+      if (!el || pausadoRef.current || el.querySelector('iframe')) return;
+      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 8) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        mover(1);
+      }
+    }, 3500);
+    return () => window.clearInterval(id);
+  }, [reduced]);
+
+  const pausar = () => {
+    pausadoRef.current = true;
+  };
+  const retomar = () => {
+    pausadoRef.current = false;
+  };
+
   // Anda um card por clique. A largura vem do próprio card em vez de um número
   // fixo, então continua certo em qualquer breakpoint.
   function mover(direcao: 1 | -1) {
@@ -88,7 +113,15 @@ function CasesCarousel() {
         {/* Sem scroll-smooth no CSS de propósito: ele tornaria suave também o
             scroll de quem pediu "reduzir movimento". A suavidade fica no
             scrollBy, que consulta a preferência. */}
-        <div className="relative">
+        <div
+          className="relative"
+          onMouseEnter={pausar}
+          onMouseLeave={retomar}
+          onFocusCapture={pausar}
+          onBlurCapture={retomar}
+          onTouchStart={pausar}
+          onTouchEnd={retomar}
+        >
           <ul
             ref={trilhaRef}
             className="scroll-invisivel flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3"
