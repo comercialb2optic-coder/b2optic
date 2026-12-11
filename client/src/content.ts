@@ -28,7 +28,7 @@ export const METRICS = {
     sub: 'em vendas geradas',
   },
   leads: {
-    value: 12000,
+    value: 12340,
     prefix: '+',
     word: 'VENDAS',
     sub: 'para óticas parceiras',
@@ -88,19 +88,6 @@ export const CERTIFICATIONS = {
     { id: 'google', name: 'Google Ads', sub: 'Search Certified' },
     { id: 'meta', name: 'Facebook', sub: 'Blueprint Certified' },
   ],
-} as const;
-
-/**
- * A logo original da ssÓtica traz o wordmark em BRANCO — foi feita para fundo
- * escuro. `logo` é a versão para o tema claro, com o texto recolorido para o
- * tom de heading e o azul do ícone preservado. `logoOnDark` é a original, para
- * o dia em que a marca aparecer dentro de um bloco `.section-dark`.
- */
-export const PARTNER = {
-  label: 'Parceria oficial',
-  name: 'ssÓtica',
-  logo: '/parceiros/ssotica.png',
-  logoOnDark: '/parceiros/ssotica-branca.png',
 } as const;
 
 // A faixa de logos de clientes não tem título: as marcas falam sozinhas e o
@@ -198,7 +185,8 @@ export const CASES_SECTION = {
   cardKicker: 'Depoimento em vídeo',
   items: [
     { id: 1, videoId: 'B866f_mgi-Y', oticaName: 'Ótica parceira' },
-    { id: 9, videoId: '9okRWbjZK8c', oticaName: '99 Óticas' },
+    // capa: oar1 = quadro a 25% do vídeo, o que mostra o logo da 99 Óticas.
+    { id: 9, videoId: '9okRWbjZK8c', oticaName: '99 Óticas', capa: 'oar1' },
     { id: 2, videoId: 'q7kYlRXDiQs', oticaName: 'Ótica Anderson Glasses' },
     { id: 3, videoId: 'IhW7ZVQUw5Y', oticaName: 'Ótica Diniz' },
     { id: 4, videoId: 'LCrl3aXCDCg', oticaName: 'Ótica Visão' },

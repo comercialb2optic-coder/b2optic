@@ -222,8 +222,8 @@ function BotaoCarrossel({
  * `hqdefault.jpg` entra como reserva: existe sempre, e `object-cover` no card
  * vertical recorta justamente a faixa central onde o vídeo está.
  */
-const capaOriginal = (videoId: string) =>
-  `https://i.ytimg.com/vi/${videoId}/oardefault.jpg`;
+const capaOriginal = (videoId: string, quadro = 'oardefault') =>
+  `https://i.ytimg.com/vi/${videoId}/${quadro}.jpg`;
 const capaReserva = (videoId: string) =>
   `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
@@ -240,7 +240,9 @@ const capaReserva = (videoId: string) =>
  * de vidro na mesma linha do nome. Play no meio cobria justamente o rosto de
  * quem dá o depoimento, que é o que vende o case.
  */
-function CaseCard({ videoId, oticaName }: CaseItem) {
+function CaseCard(caso: CaseItem) {
+  const { videoId, oticaName } = caso;
+  const capa = 'capa' in caso ? caso.capa : undefined;
   const [tocando, setTocando] = useState(false);
 
   if (tocando) {
@@ -268,7 +270,7 @@ function CaseCard({ videoId, oticaName }: CaseItem) {
         {/* O leve zoom no hover é a única coisa que se move: a regra da página é
             trocar estado sem levitar o card. */}
         <img
-          src={capaOriginal(videoId)}
+          src={capaOriginal(videoId, capa)}
           alt=""
           loading="lazy"
           draggable={false}
