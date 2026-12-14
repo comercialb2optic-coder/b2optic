@@ -115,6 +115,12 @@ export default function LeadForm({
     defaultValues: { name: '', whatsapp: '', opticsName: '' },
   });
 
+  const marcarInicio = () => {
+    if (comecou) return;
+    setComecou(true);
+    trackFormStart();
+  };
+
   const next = async () => {
     const valid = await trigger(stepFields[step]);
     if (valid && step < TOTAL_FORM_STEPS) {
@@ -162,7 +168,11 @@ export default function LeadForm({
 
           <ProgressIndicator step={step} />
 
-          <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            onChange={marcarInicio}
+            noValidate
+          >
             <div className="relative min-h-[290px] overflow-hidden">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
