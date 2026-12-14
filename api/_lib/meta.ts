@@ -165,14 +165,16 @@ export function clampEventTime(seconds?: number): number {
 }
 
 export async function sendCapiEvents(events: CapiEvent[]): Promise<CapiResult> {
-  const pixelId = process.env.META_PIXEL_ID;
+  // Mesmo ID de `client/src/lib/metaPixel.ts`: se divergirem, a Meta não
+  // consegue descartar o evento repetido.
+  const pixelId = process.env.META_PIXEL_ID || '1972426053729496';
   const token = process.env.META_CAPI_ACCESS_TOKEN;
 
-  if (!pixelId || !token) {
+  if (!token) {
     return {
       ok: false,
       status: 0,
-      body: 'META_PIXEL_ID ou META_CAPI_ACCESS_TOKEN não configurados',
+      body: 'META_CAPI_ACCESS_TOKEN não configurado',
     };
   }
 

@@ -140,7 +140,8 @@ export const FORM = {
     title: 'Pronto. Recebemos sua solicitação.',
     body: 'Um especialista chama você no WhatsApp em breve para montar o diagnóstico da sua ótica.',
   },
-  privacy: 'Seus dados ficam com a gente. Sem spam, sem repasse.',
+  privacy:
+    'Sem spam. Usamos seus dados para falar com você e medir nossos anúncios.',
 } as const;
 
 /** Opções sem `sub`: o texto de cada uma já se explica sozinho. */

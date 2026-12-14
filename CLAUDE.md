@@ -81,7 +81,8 @@ O envio passa por `client/src/lib/submitLead.ts`, que posta em `/api/lead` (fun�
 ## Pendências conhecidas
 
 - [x] ~~formulário não entrega lead~~ — resolvido em 23/08/2026: `/api/lead` cria lead, anotação e negócio direto no DataCrazy (`DATACRAZY_TOKEN` + `DATACRAZY_STAGE_ID` na Vercel)
-- [ ] Pixel e Conversions API ainda desligados: `VITE_META_PIXEL_ID`, `META_PIXEL_ID` e `META_CAPI_ACCESS_TOKEN` não existem na Vercel, então o bundle sai sem pixel e `/api/lead` responde `capi:false`
+- [ ] Pixel `1972426053729496` instalado no código em 14/12/2026. Falta a Conversions API: sem `META_CAPI_ACCESS_TOKEN` na Vercel, `/api/lead` responde `capi:false`
+- [ ] "Termos de uso" e "Política de privacidade" no rodapé apontam para `#`, e a página agora manda dados para a Meta
 - [ ] `ONBOARDING_SECTION.steps` em `content.ts` é **conteúdo provisório**, deduzido do app e da metodologia. Precisa das etapas reais antes de publicar
 - [ ] Faltam as logos de **WhatsApp** e **B2Performance** no `ToolsOrbit` — só esses dois nós ainda renderizam o nome em tipografia. Os outros sete já têm arquivo em `public/ferramentas/` e o campo `logo` preenchido. Logo monocromática escura precisa ser recolorida para branco antes de entrar, senão some no nó (`#141A28`) — foi o caso da OpenAI
 - [ ] Links de redes sociais em `SOCIAL` (`content.ts`) apontam para `#`, e o WhatsApp está como `wa.me/55XXXXXXXXXXX`

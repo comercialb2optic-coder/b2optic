@@ -75,8 +75,8 @@ Ver `.env.example`. Resumo do que precisa existir na Vercel:
 
 | Variável | Onde vive | Para que serve |
 |---|---|---|
-| `VITE_META_PIXEL_ID` | navegador | carrega o pixel |
-| `META_PIXEL_ID` | servidor | destino dos eventos da CAPI |
+| `VITE_META_PIXEL_ID` | navegador | opcional, troca o pixel; vazio = `1972426053729496` em produção |
+| `META_PIXEL_ID` | servidor | opcional, idem para a CAPI; mudar sempre junto com a de cima |
 | `META_CAPI_ACCESS_TOKEN` | servidor | **segredo** — autentica na Graph API |
 | `DATACRAZY_TOKEN` | servidor | **segredo** — chave da API do CRM |
 | `DATACRAZY_STAGE_ID` | servidor | etapa do funil onde o negócio nasce |
@@ -98,15 +98,15 @@ Ver `.env.example`. Resumo do que precisa existir na Vercel:
 
 ### 1. Gerenciador de Eventos
 
-1. Fontes de dados → o dataset da B2Optic → copiar o **ID do dataset**.
+1. Fontes de dados → dataset **B2optic - Pixel Site** (`1972426053729496`), no
+   portfólio **B2optic - Conta Principal**, ligado à conta **CA 01 - B2optic**.
+   O ID já está no código.
 2. Configurações → Conversions API → **Gerar token de acesso**. Guardar bem:
    com ele dá para enviar evento em nome do dataset.
 
 ### 2. Vercel
 
 ```bash
-vercel env add VITE_META_PIXEL_ID production   # comum, NAO sensitive
-vercel env add META_PIXEL_ID production
 vercel env add META_CAPI_ACCESS_TOKEN production --sensitive
 vercel env add DATACRAZY_TOKEN production --sensitive
 vercel env add DATACRAZY_STAGE_ID production
@@ -119,7 +119,7 @@ vercel env add CRM_EVENT_SECRET production --sensitive
 > nada a ver. Já derrubou um deploy aqui. `api/_lib/datacrazy.ts` limpa isso
 > na leitura, mas evite gravar sujo.
 
-Depois, redeploy — `VITE_META_PIXEL_ID` só entra no bundle em um build novo.
+Depois, redeploy: variável nova só vale a partir do próximo deploy.
 
 ### 3. DataCrazy — chave de API e etapa do funil
 

@@ -7,11 +7,15 @@
  * dentro de 48h). Parece redundância inútil até o dia em que o visitante usa
  * bloqueador: aí o pixel não sai e só o servidor entrega o evento.
  *
- * Este arquivo nunca lê `.env` em produção sozinho — o ID entra por
- * VITE_META_PIXEL_ID no build.
+ * O ID fica no código porque não é segredo e porque este projeto na Vercel
+ * marca toda env nova como Sensitive, o que já fez variável `VITE_` sair
+ * `undefined` do build. Em dev o pixel só liga se VITE_META_PIXEL_ID existir,
+ * para teste local não virar dado. O mesmo ID está em `api/_lib/meta.ts`.
  */
 
-const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
+const PIXEL_ID: string | undefined =
+  import.meta.env.VITE_META_PIXEL_ID ||
+  (import.meta.env.PROD ? '1972426053729496' : undefined);
 
 const VISITOR_KEY = 'b2o_vid';
 const FBCLID_KEY = 'b2o_fbclid';
