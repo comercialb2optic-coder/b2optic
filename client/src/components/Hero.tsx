@@ -59,7 +59,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.72, ease: EASE_OUT_QUINT }}
             >
-              {HERO.benefits.map((benefit) => (
+              {HERO.benefits.map((benefit, i) => (
                 <li key={benefit} className="flex items-start gap-3">
                   <span
                     aria-hidden
@@ -68,7 +68,8 @@ export default function Hero() {
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
                   <span className="text-[15px] leading-snug text-foreground sm:text-[16px]">
-                    {benefit}
+                    <span className="lg:hidden">{HERO.benefitsMobile[i]}</span>
+                    <span className="hidden lg:inline">{benefit}</span>
                   </span>
                 </li>
               ))}

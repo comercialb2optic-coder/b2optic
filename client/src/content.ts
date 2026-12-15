@@ -78,6 +78,12 @@ export const HERO = {
     'Lead qualificado que entra na loja, não volume vazio',
     'Tecnologia e IA no atendimento e no agendamento',
   ],
+  /** Mesmos benefícios na versão do celular (pedido de 15/12/2026: no PC fica `benefits`). */
+  benefitsMobile: [
+    'Marketing e comercial focados em ROI, não em curtidas.',
+    'Lead qualificado que entra na loja e compra.',
+    'Tecnologia e IA no atendimento e no agendamento.',
+  ],
 } as const;
 
 /** Certificações reais da operação — recuperadas do componente Certifications
