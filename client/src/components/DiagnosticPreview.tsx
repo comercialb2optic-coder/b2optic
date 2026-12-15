@@ -14,7 +14,7 @@ export default function DiagnosticPreview() {
   return (
     <section
       id="diagnostico"
-      className="relative overflow-hidden bg-background px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
+      className="relative overflow-hidden bg-background max-lg:bg-surface px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
       <SectionBackdrop variant="dots" origin="50% 10%" />
       <div className="relative mx-auto max-w-6xl">

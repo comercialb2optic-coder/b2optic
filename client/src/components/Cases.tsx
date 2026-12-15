@@ -9,7 +9,7 @@ export default function Cases() {
   return (
     <section
       id="cases"
-      className="bg-surface px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
+      className="bg-surface max-lg:bg-background px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <motion.header
@@ -33,7 +33,17 @@ export default function Cases() {
           </p>
         </motion.header>
 
-        <CasesCarousel />
+        {/* Celular: só os primeiros, um embaixo do outro (pedido de 15/12/2026). */}
+        <ul className="mx-auto flex max-w-[320px] flex-col gap-6 lg:hidden">
+          {CASES_SECTION.items.slice(0, 4).map((c) => (
+            <li key={c.id}>
+              <CaseCard {...c} />
+            </li>
+          ))}
+        </ul>
+        <div className="hidden lg:block">
+          <CasesCarousel />
+        </div>
       </div>
     </section>
   );

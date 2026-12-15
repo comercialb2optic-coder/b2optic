@@ -48,7 +48,7 @@ export default function About() {
         </motion.div>
 
         <motion.div
-          className="order-1 lg:order-2"
+          className="order-1 hidden lg:order-2 lg:block"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_QUINT }}
