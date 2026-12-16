@@ -25,11 +25,14 @@ export default function Hero() {
           {/* Coluna de conteúdo */}
           <div>
             <BlurFade delay={0.05} y={12}>
-              <p className="inline-block rounded-md bg-primary px-3.5 py-2 text-[12px] font-medium uppercase tracking-[0.1em] text-white shadow-sm sm:text-[13px]">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-primary/20 bg-primary-soft px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-heading sm:text-[12px]">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span>
                 {HERO.qualifierPre}{' '}
-                <strong className="font-bold">
+                <strong className="font-semibold text-primary">
                   {HERO.qualifierBold}
                 </strong>
+                </span>
               </p>
             </BlurFade>
 
