@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { WordReveal, BlurFade, EASE_OUT_QUINT } from '@/components/motion';
 import SectionBackdrop from '@/components/SectionBackdrop';
@@ -16,24 +16,17 @@ import { HERO, FORM } from '@/content';
  */
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-background pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32">
+    <section className="relative overflow-hidden bg-background pt-[52px] pb-16 sm:pt-14 sm:pb-20">
       <SectionBackdrop variant="rings" origin="30% 30%" />
       <SectionBackdrop variant="glow" origin="50% 0%" />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <QualifierStrip />
+
+      <div className="relative mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8 lg:pt-14">
         <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           {/* Coluna de conteúdo */}
           <div>
-            <BlurFade delay={0.05} y={12}>
-              <p className="inline-block border-l-[3px] border-primary bg-primary-soft py-2 pl-3.5 pr-5 text-[14px] leading-snug text-foreground sm:text-[15px]">
-                {HERO.qualifierPre}{' '}
-                <strong className="font-semibold text-heading">
-                  {HERO.qualifierBold}
-                </strong>
-              </p>
-            </BlurFade>
-
-            <h1 className="mt-5 text-[36px] leading-[1.05] sm:text-[46px] lg:text-[54px]">
+            <h1 className="text-[36px] leading-[1.05] sm:text-[46px] lg:text-[54px]">
               <WordReveal text={HERO.headlineBefore} delay={0.12} as="span" />{' '}
               <WordReveal
                 text={HERO.highlight}
@@ -96,5 +89,42 @@ export default function Hero() {
 
       </div>
     </section>
+  );
+}
+
+/** Faixa de ponta a ponta com o filtro de público passando (pedido de 15/12/2026).
+ *  Mesma mecânica do carrossel de logos: a lista vai duplicada e anda -50% em loop.
+ *  Com movimento reduzido fica parada, com a frase uma vez só. */
+function QualifierStrip() {
+  const reduced = useReducedMotion();
+  const item = (key: number) => (
+    <span key={key} className="flex shrink-0 items-center gap-6 pr-6">
+      <span>
+        {HERO.qualifierPre} <strong className="font-bold">{HERO.qualifierBold}</strong>
+      </span>
+      <span aria-hidden className="h-1 w-1 rotate-45 bg-white/60" />
+    </span>
+  );
+  return (
+    <div className="relative bg-primary py-2.5 text-[12px] font-medium uppercase tracking-[0.12em] text-white sm:text-[13px]">
+      <p className="sr-only">
+        {HERO.qualifierPre} {HERO.qualifierBold}
+      </p>
+      {reduced ? (
+        <div aria-hidden className="px-4 text-center">
+          {HERO.qualifierPre} <strong className="font-bold">{HERO.qualifierBold}</strong>
+        </div>
+      ) : (
+        <div aria-hidden className="overflow-hidden">
+          <motion.div
+            className="flex w-max"
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{ duration: 40, repeat: Infinity, ease: 'linear', repeatType: 'loop' }}
+          >
+            {Array.from({ length: 12 }, (_, i) => item(i))}
+          </motion.div>
+        </div>
+      )}
+    </div>
   );
 }
