@@ -64,7 +64,7 @@ export const HERO = {
    *  Estrutura emprestada da V4: dizer logo pra quem a página é já afasta
    *  quem não tem perfil e valoriza quem tem. */
   qualifierPre: 'Para óticas que faturam',
-  qualifierBold: 'a partir de R$ 30 mil por mês',
+  qualifierBold: 'acima de R$ 50 mil por mês',
   /** Enquadramento pelo ano — dá urgência sem inventar escassez falsa. */
   headlineBefore: 'Faça de 2027 o ano',
   highlight: 'mais lucrativo',

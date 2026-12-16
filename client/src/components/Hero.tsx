@@ -25,9 +25,9 @@ export default function Hero() {
           {/* Coluna de conteúdo */}
           <div>
             <BlurFade delay={0.05} y={12}>
-              <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground sm:text-[13px]">
+              <p className="inline-block rounded-md bg-primary px-3.5 py-2 text-[12px] font-medium uppercase tracking-[0.1em] text-white shadow-sm sm:text-[13px]">
                 {HERO.qualifierPre}{' '}
-                <strong className="font-bold text-heading">
+                <strong className="font-bold">
                   {HERO.qualifierBold}
                 </strong>
               </p>
