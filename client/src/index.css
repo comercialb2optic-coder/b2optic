@@ -158,6 +158,22 @@
   color: var(--dark-foreground);
 }
 
+/* Ilha clara dentro de um bloco escuro (o formulário do hero): volta os
+   tokens para os valores do :root. */
+.section-light {
+  --background: #ffffff;
+  --surface: #f1f4fa;
+  --card: #ffffff;
+  --heading: #0b1220;
+  --foreground: #3f4655;
+  --muted-foreground: #6b7385;
+  --line: #e4e8f0;
+  --line-strong: #d3dae7;
+  --card-foreground: #0b1220;
+
+  color: var(--foreground);
+}
+
 @layer base {
   * {
     @apply border-line outline-ring/50;

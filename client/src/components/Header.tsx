@@ -34,7 +34,7 @@ export default function Header() {
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-200 ${
         isScrolled
           ? 'border-b border-line bg-background/90 backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent'
+          : 'section-dark border-b border-transparent bg-transparent'
       }`}
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}

@@ -16,7 +16,7 @@ import { HERO, FORM } from '@/content';
  */
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-background pt-[52px] pb-16 sm:pt-14 sm:pb-20">
+    <section className="section-dark relative overflow-hidden bg-background pt-[52px] pb-16 sm:pt-14 sm:pb-20">
       <SectionBackdrop variant="rings" origin="30% 30%" />
       <SectionBackdrop variant="glow" origin="50% 0%" />
 
@@ -32,7 +32,7 @@ export default function Hero() {
                 text={HERO.highlight}
                 delay={0.3}
                 as="span"
-                className="text-primary"
+                className="text-primary-on-dark"
               />{' '}
               <WordReveal text={HERO.headlineAfter} delay={0.42} as="span" />
             </h1>
@@ -74,7 +74,7 @@ export default function Hero() {
 
           {/* Formulário — o CTA da dobra. No mobile cai abaixo do conteúdo. */}
           <motion.div
-            className="relative"
+            className="section-light relative rounded-2xl bg-transparent"
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5, ease: EASE_OUT_QUINT }}

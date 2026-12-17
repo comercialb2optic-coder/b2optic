@@ -3,7 +3,6 @@ import Hero from '@/components/Hero';
 import ClientsCarousel from '@/components/ClientsCarousel';
 import DiagnosticPreview from '@/components/DiagnosticPreview';
 import Cases from '@/components/Cases';
-import ToolsOrbit from '@/components/ToolsOrbit';
 import Methodology from '@/components/Methodology';
 import PerformancePanel from '@/components/PerformancePanel';
 import Onboarding from '@/components/Onboarding';
@@ -18,13 +17,9 @@ import { CTA, CTA_BANNER } from '@/content';
 /**
  * Ordem das seções e alternância de fundo.
  *
- * A narrativa vai de prova → oferta → estrutura → prova de execução →
- * conversão. Os dois blocos ESCUROS (ToolsOrbit e PerformancePanel) são os
- * respiros visuais e caem em pontos afastados um do outro de propósito.
- *
- * Nenhuma seção encosta em outra do mesmo fundo:
- *   branco → surface → branco → surface → ESCURO → branco → ESCURO →
- *   branco → surface → branco → surface → branco → surface → branco
+ * Topo escuro (hero + faixa de logos) e o resto claro, alternando branco e
+ * surface; PerformancePanel é o outro bloco escuro. A seção Tecnologia
+ * (ToolsOrbit) saiu em 17/12/2026: a LP passou a ser usada para cotação.
  */
 export default function Home() {
   return (
@@ -36,7 +31,6 @@ export default function Home() {
         <ClientsCarousel />
         <Cases />
         <DiagnosticPreview />
-        <ToolsOrbit />
         <Methodology />
         <PerformancePanel />
         <Onboarding />

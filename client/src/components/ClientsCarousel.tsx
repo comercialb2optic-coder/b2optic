@@ -26,7 +26,8 @@ const DUPLICATED_LOGOS = [...OPTICAS_LOGOS, ...OPTICAS_LOGOS];
  * novo. Se algum dia entrar uma logo COLORIDA nesta lista, o invert vai
  * distorcer as cores dela e o arquivo precisará vir já em versão escura.
  */
-const LOGO_FILTER = 'invert(1) opacity(0.55)';
+// Fundo escuro (17/12/2026): logos brancas como vêm, só um pouco apagadas.
+const LOGO_FILTER = 'opacity(0.7)';
 
 export default function ClientsCarousel() {
   const reduced = useReducedMotion();
@@ -34,11 +35,11 @@ export default function ClientsCarousel() {
   return (
     // Sem título: é uma faixa de prova, não uma seção. As marcas falam
     // sozinhas e o padding menor deixa claro que ela separa o hero dos Cases.
-    <section className="overflow-hidden border-y border-line bg-surface py-11 sm:py-12">
+    <section className="section-dark overflow-hidden border-y border-line bg-surface py-11 sm:py-12">
       <div className="relative overflow-hidden">
-        {/* Máscaras laterais — precisam casar com o fundo da seção (surface). */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-surface to-transparent sm:w-32" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-surface to-transparent sm:w-32" />
+        {/* Máscaras laterais — precisam casar com o fundo real da seção (.section-dark pinta --dark-bg). */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-background to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-background to-transparent sm:w-32" />
 
         <motion.div
           className={`flex w-max items-center gap-14 py-2 sm:gap-20 ${
@@ -49,7 +50,7 @@ export default function ClientsCarousel() {
             reduced
               ? undefined
               : {
-                  duration: 110,
+                  duration: 70,
                   repeat: Infinity,
                   ease: 'linear',
                   repeatType: 'loop',
