@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { BlurFade, EASE_OUT_QUINT } from '@/components/motion';
 import { CASES_SECTION } from '@/content';
 
@@ -9,7 +9,7 @@ export default function Cases() {
   return (
     <section
       id="cases"
-      className="bg-surface max-lg:bg-background px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
+      className="bg-background px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <motion.header
@@ -33,195 +33,18 @@ export default function Cases() {
           </p>
         </motion.header>
 
-        {/* Celular: só os primeiros, um embaixo do outro (pedido de 15/12/2026). */}
-        <ul className="mx-auto flex max-w-[320px] flex-col gap-6 lg:hidden">
-          {CASES_SECTION.items.slice(0, 4).map((c) => (
-            <li key={c.id}>
-              <CaseCard {...c} />
-            </li>
-          ))}
-        </ul>
-        <div className="hidden lg:block">
-          <CasesCarousel />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CasesCarousel() {
-  const trilhaRef = useRef<HTMLUListElement | null>(null);
-  const reduced = useReducedMotion();
-  const [temAnterior, setTemAnterior] = useState(false);
-  const [temProximo, setTemProximo] = useState(true);
-
-  // Uma borda de folga: navegador arredonda scrollLeft e o "fim" quase nunca
-  // bate exato no máximo, o que deixaria a seta da direita acesa para sempre.
-  const atualizarSetas = useCallback(() => {
-    const el = trilhaRef.current;
-    if (!el) return;
-    const folga = 8;
-    setTemAnterior(el.scrollLeft > folga);
-    setTemProximo(el.scrollLeft < el.scrollWidth - el.clientWidth - folga);
-  }, []);
-
-  useEffect(() => {
-    const el = trilhaRef.current;
-    if (!el) return;
-    atualizarSetas();
-    el.addEventListener('scroll', atualizarSetas, { passive: true });
-    window.addEventListener('resize', atualizarSetas);
-    return () => {
-      el.removeEventListener('scroll', atualizarSetas);
-      window.removeEventListener('resize', atualizarSetas);
-    };
-  }, [atualizarSetas]);
-
-  // Passa sozinho, em ciclo: no último card volta ao primeiro. Para enquanto o
-  // mouse/foco/toque está na trilha, para de vez quando um vídeo abre (o iframe
-  // sairia da tela) e não roda para quem pediu "reduzir movimento".
-  const pausadoRef = useRef(false);
-  useEffect(() => {
-    if (reduced) return;
-    const id = window.setInterval(() => {
-      const el = trilhaRef.current;
-      if (!el || pausadoRef.current || el.querySelector('iframe')) return;
-      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 8) {
-        el.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        mover(1);
-      }
-    }, 3500);
-    return () => window.clearInterval(id);
-  }, [reduced]);
-
-  const pausar = () => {
-    pausadoRef.current = true;
-  };
-  const retomar = () => {
-    pausadoRef.current = false;
-  };
-
-  // Anda um card por clique. A largura vem do próprio card em vez de um número
-  // fixo, então continua certo em qualquer breakpoint.
-  function mover(direcao: 1 | -1) {
-    const el = trilhaRef.current;
-    if (!el) return;
-    const card = el.querySelector('li');
-    const passo = card
-      ? card.getBoundingClientRect().width + 20
-      : el.clientWidth * 0.8;
-    el.scrollBy({
-      left: passo * direcao,
-      behavior: reduced ? 'auto' : 'smooth',
-    });
-  }
-
-  return (
-    <BlurFade>
-      <div>
-        {/* Sem scroll-smooth no CSS de propósito: ele tornaria suave também o
-            scroll de quem pediu "reduzir movimento". A suavidade fica no
-            scrollBy, que consulta a preferência. */}
-        <div
-          className="relative"
-          onMouseEnter={pausar}
-          onMouseLeave={retomar}
-          onFocusCapture={pausar}
-          onBlurCapture={retomar}
-          onTouchStart={pausar}
-          onTouchEnd={retomar}
-        >
-          <ul
-            ref={trilhaRef}
-            className="scroll-invisivel flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3"
-          >
-            {CASES_SECTION.items.map((c) => (
-              <li
-                key={c.id}
-                className="w-[74%] shrink-0 snap-start sm:w-[47%] md:w-[33%] lg:w-[26%] xl:w-[22%]"
-              >
+        {/* Só os 4 primeiros: empilhados no celular, lado a lado no PC (pedidos de 15 e 17/12/2026). */}
+        <BlurFade>
+          <ul className="mx-auto grid max-w-[320px] grid-cols-1 gap-6 sm:max-w-none sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {CASES_SECTION.items.slice(0, 4).map((c) => (
+              <li key={c.id}>
                 <CaseCard {...c} />
               </li>
             ))}
           </ul>
-
-          {/* Véus nas bordas: o card que fica meio de fora deixa de terminar
-              num corte reto e vira um degradê para o fundo da seção — é isso
-              que mostra que a trilha continua. Cada véu só acende do lado que
-              ainda tem card escondido. */}
-          <span
-            aria-hidden
-            className={`pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-surface to-transparent transition-opacity duration-300 sm:w-14 ${
-              temAnterior ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-          <span
-            aria-hidden
-            className={`pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface to-transparent transition-opacity duration-300 sm:w-14 ${
-              temProximo ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        </div>
-
-        {/* Setas abaixo da trilha, não sobre ela — sobrepor cobriria justamente
-            o vídeo, que é o conteúdo. No toque o gesto já resolve, então elas
-            existem para mouse e teclado. */}
-        <div className="mt-8 flex items-center justify-center gap-3">
-          <BotaoCarrossel
-            rotulo="Ver cases anteriores"
-            ativo={temAnterior}
-            onClick={() => mover(-1)}
-            direcao="anterior"
-          />
-          <BotaoCarrossel
-            rotulo="Ver mais cases"
-            ativo={temProximo}
-            onClick={() => mover(1)}
-            direcao="proximo"
-          />
-        </div>
+        </BlurFade>
       </div>
-    </BlurFade>
-  );
-}
-
-function BotaoCarrossel({
-  rotulo,
-  ativo,
-  onClick,
-  direcao,
-}: {
-  rotulo: string;
-  ativo: boolean;
-  onClick: () => void;
-  direcao: 'anterior' | 'proximo';
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={!ativo}
-      aria-label={rotulo}
-      className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-background text-heading transition-[opacity,border-color,background-color] duration-200 hover:border-line-strong disabled:cursor-default disabled:opacity-35"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {direcao === 'anterior' ? (
-          <path d="M15 19l-7-7 7-7" />
-        ) : (
-          <path d="M9 5l7 7-7 7" />
-        )}
-      </svg>
-    </button>
+    </section>
   );
 }
 

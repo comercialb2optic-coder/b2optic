@@ -16,9 +16,9 @@ export default function About() {
       id="about"
       className="bg-background px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      {/* Sem a foto do time, no celular e no PC (pedidos de 15 e 17/12/2026). */}
+      <div className="mx-auto max-w-6xl">
         <motion.div
-          className="order-2 lg:order-1"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE_OUT_QUINT }}
@@ -45,22 +45,6 @@ export default function About() {
               </p>
             ))}
           </div>
-        </motion.div>
-
-        <motion.div
-          className="order-1 hidden lg:order-2 lg:block"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_QUINT }}
-          viewport={{ once: true, margin: '-80px' }}
-        >
-          <img
-            src="/oticas/team.webp"
-            alt="Time da B2optic"
-            loading="lazy"
-            decoding="async"
-            className="elevated aspect-[4/3] w-full rounded-2xl object-cover"
-          />
         </motion.div>
       </div>
     </section>

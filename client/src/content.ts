@@ -74,12 +74,6 @@ export const HERO = {
   subtitle:
     'Agende seu diagnóstico gratuito e veja onde sua operação está perdendo venda hoje — e o que mudar para vender mais no balcão.',
   benefits: [
-    'Marketing e comercial focados em ROI, não em curtida',
-    'Lead qualificado que entra na loja, não volume vazio',
-    'Tecnologia e IA no atendimento e no agendamento',
-  ],
-  /** Mesmos benefícios na versão do celular (pedido de 15/12/2026: no PC fica `benefits`). */
-  benefitsMobile: [
     'Marketing e comercial focados em ROI, não em curtidas.',
     'Lead qualificado que entra na loja e compra.',
     'Tecnologia e IA no atendimento e no agendamento.',
@@ -402,7 +396,7 @@ export const ONBOARDING_SECTION = {
     },
     {
       week: 'Contínuo',
-      title: 'Otimização com dado',
+      title: 'Otimização com dados',
       body: 'Acompanhamento semanal no painel: o que converte escala, o que não converte sai. Criativo novo entra antes do atual fadigar.',
       deliverable: 'Ciclo previsível rodando',
     },

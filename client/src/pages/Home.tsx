@@ -30,16 +30,12 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <Header />
-      {/* No celular os cases sobem para antes do diagnóstico (pedido de 15/12/2026). */}
-      <main className="flex flex-col">
-        <div className="max-lg:-order-2">
-          <Hero />
-          <ClientsCarousel />
-        </div>
+      {/* Cases antes do diagnóstico, no celular e no PC (pedidos de 15 e 17/12/2026). */}
+      <main>
+        <Hero />
+        <ClientsCarousel />
+        <Cases />
         <DiagnosticPreview />
-        <div className="max-lg:-order-1">
-          <Cases />
-        </div>
         <ToolsOrbit />
         <Methodology />
         <PerformancePanel />
