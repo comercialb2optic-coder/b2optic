@@ -74,9 +74,9 @@ export const HERO = {
   subtitle:
     'Agende seu diagnóstico gratuito e veja onde sua operação está perdendo venda hoje — e o que mudar para vender mais no balcão.',
   benefits: [
-    'Marketing e comercial focados em ROI, não em curtidas.',
-    'Lead qualificado que entra na loja e compra.',
-    'Tecnologia e IA no atendimento e no agendamento.',
+    'Marketing e comercial focados em vendas.',
+    'Leads qualificados que entram na loja e compram.',
+    'Tecnologia e IA no atendimento e agendamento.',
   ],
 } as const;
 
